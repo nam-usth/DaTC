@@ -16,17 +16,37 @@ travel. The repository reproduces Table II of the paper from the meshes and
 contains **DaTC Studio**, a PyQt application that runs the method on a pair of
 fragments and shows each step.
 
-![DaTC pairs a broken mug and its missing piece](figures/demo_00_00008.gif)
+![Two rims of a broken mug, their codes, and the Smith-Waterman alignment between them](figures/match_00_00036.gif)
 
-*Fantastic Breaks object 00_00008. The two rims are matched by their Darboux turn
-code; the piece is then placed by RANSAC on the matched samples and refined by
-ICP on the fracture surfaces. The verdict is MATCH. Made with
-`python app/datc_studio.py --gif E:\Fantastic_break\00\00008 figures/demo_00_00008.gif --icp`.
-It was picked for its good placement: of the 60 mated pairs of the retrieval
-pool it has the lowest RMS error after RANSAC and the third lowest after ICP. Over
-all 60, ICP puts B within 2% of the diagonal D of its supplied pose for 47 pairs
-(RANSAC alone: 3), and 12 pairs stay more than 30 degrees off (see* Placement
-*below).*
+*Fantastic Breaks object 00_00036 of the retrieval pool: the scanned piece b
+(left) and its counterpart r (right). Each rim is the edge of the contact
+region in the assembled pose. Right panel: the alpha and beta rows of the
+9 x 5 code of each rim, with bin edges fitted on the 120 rims of the pool (the
+upper block of Table II). Two balls then walk the 279 sample pairs of the
+Smith-Waterman alignment (r read cyclically, both directions tried, the higher
+score kept); samples skipped by a gap are not visited. In the last frames r is
+moved to the pose the dataset supplies. That pose is not estimated here; the
+placement DaTC computes is shown under* Placement *below. The object is the one
+drawn on the RIVF 2026 poster and was chosen for how it looks, not for its
+score.*
+
+![Walking one rim: the Darboux frame and the alpha and beta angles at each sample](figures/rim_walk_00_00036.gif)
+
+*The rim of piece b of the same object, walked sample by sample. At each sample
+the frame is T (black) along the rim, N (magenta) the normal of the intact
+surface, and U = N x T (green). Alpha is the turn of the rim inside the surface
+(left +, right -), beta its turn out of the surface (up +, down -), in degrees,
+with the smoothing of the symbol code (2 samples). Dark terracotta is the
+fracture region annotated by the dataset, light terracotta the contact region,
+gold its edge, which is the rim.*
+
+*Both GIFs were made for the RIVF 2026 talk with the research code of the
+paper (`v41/ANT/match_gif.py` and `v41/ANT/ant_gif.py`), which is not in this
+repository. Before drawing, those scripts check that the rims, alpha and beta
+equal the paper's cached rim pool, and that their alignment score equals the
+score of the paper's Smith-Waterman code. No number in the paper is read from the
+GIFs. They were shortened for this page (every second or third frame, 640
+pixels wide) with `figures/shrink_gif.py`.*
 
 ## Download
 
@@ -174,6 +194,18 @@ A pairing GIF without the window:
 ```
 python app/datc_studio.py --gif E:\Fantastic_break\00\00008 pairing.gif [--icp]
 ```
+
+![DaTC places a broken mug's missing piece](figures/demo_00_00008.gif)
+
+*Fantastic Breaks object 00_00008. The two rims are matched by their Darboux turn
+code; the piece is then placed by RANSAC on the matched samples and refined by
+ICP on the fracture surfaces. The verdict is MATCH. Made with
+`python app/datc_studio.py --gif E:\Fantastic_break\00\00008 figures/demo_00_00008.gif --icp`.
+It was picked for its good placement: of the 60 mated pairs of the retrieval
+pool it has the lowest RMS error after RANSAC and the third lowest after ICP. Over
+all 60, ICP puts B within 2% of the diagonal D of its supplied pose for 47 pairs
+(RANSAC alone: 3), and 12 pairs stay more than 30 degrees off (see the table
+below).*
 
 ### Placement
 
